@@ -89,10 +89,9 @@
   margin-top: 2rem;
 }
 
-/* Study facts: a .card marked with an accent line on top */
+/* Study facts: a .card */
 .hero__study {
   padding: 1.5rem;
-  border-top: 2px solid var(--accent-line);
 }
 
 .hero__study-uni {
