@@ -1,0 +1,54 @@
+.contact {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 900px) {
+  .contact {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4rem;
+  }
+}
+
+.contact__text {
+  max-width: 34rem;
+  font-size: var(--text-lg);
+  color: var(--fg-muted);
+}
+
+.contact__list {
+  border-top: 1px solid var(--line);
+  font-size: var(--text-sm);
+}
+
+.contact__list > div {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 1rem;
+  padding-block: 0.8rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.contact__list dt {
+  color: var(--fg-subtle);
+}
+
+.contact__cv {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+.contact__highlight {
+  font-weight: 500;
+  color: var(--fg);
+}
+
+/* Interest areas: look like the surrounding text, brighten on hover. */
+.contact__hover {
+  transition: color 0.2s ease;
+}
+
+.contact__hover:hover {
+  color: var(--fg);
+}

@@ -1,0 +1,115 @@
+.skills {
+  display: grid;
+  gap: 3rem;
+}
+
+@media (min-width: 960px) {
+  .skills {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 4rem;
+  }
+}
+
+.skills__heading {
+  margin-bottom: 1rem;
+  font-size: var(--text-base);
+  color: var(--fg);
+}
+
+/* ---------- Used in projects: label / items table ---------- */
+
+.skills__table {
+  border-top: 1px solid var(--line);
+}
+
+.skills__row {
+  display: grid;
+  gap: 0.25rem 1.5rem;
+  padding-block: 0.8rem;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 560px) {
+  .skills__row {
+    grid-template-columns: 11rem 1fr;
+  }
+}
+
+.skills__row dt {
+  color: var(--fg-subtle);
+}
+
+.skills__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0;
+  color: var(--fg);
+}
+
+.skills__items li:not(:last-child)::after {
+  content: ",";
+  margin-right: 0.4rem;
+  color: var(--fg-subtle);
+}
+
+.skills__note {
+  margin-top: 1rem;
+  font-size: var(--text-xs);
+  color: var(--fg-subtle);
+}
+
+/* ---------- Currently learning: three groups on a raised surface ---------- */
+
+.skills__learning {
+  padding: 1.5rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+@media (min-width: 768px) {
+  .skills__learning {
+    padding: 1.75rem 2rem;
+  }
+}
+
+.skills__areas {
+  display: grid;
+  gap: 1.75rem;
+}
+
+@media (min-width: 640px) {
+  .skills__areas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+
+  /* Cybersecurity has the longest list; let it span the right column. */
+  .skills__area:nth-child(2) {
+    grid-row: span 2;
+    grid-column: 2;
+  }
+}
+
+.skills__area h4 {
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: var(--text-sm);
+  color: var(--accent);
+}
+
+.skills__area ul {
+  display: grid;
+  gap: 0.4rem;
+  font-size: var(--text-sm);
+  color: var(--fg-soft);
+}
+
+/* Status shown on its own line under the item, e.g. "In progress" */
+.skills__status {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--fg-subtle);
+}

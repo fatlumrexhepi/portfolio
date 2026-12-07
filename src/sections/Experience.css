@@ -1,0 +1,230 @@
+.experience {
+  display: grid;
+  gap: 3rem;
+}
+
+@media (min-width: 900px) {
+  .experience {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4rem;
+  }
+}
+
+.timeline__title,
+.credentials__title {
+  margin-bottom: 1.25rem;
+  font-size: var(--text-base);
+  color: var(--fg);
+}
+
+/* Vertical line with a marker per entry */
+.timeline__list {
+  border-left: 1px solid var(--line-strong);
+}
+
+.timeline__item {
+  position: relative;
+  padding: 0 0 2rem 1.5rem;
+}
+
+.timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 0.45rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bg-alt);
+  border: 1px solid var(--fg-subtle);
+}
+
+.timeline__item:first-child::before {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.timeline__period {
+  color: var(--fg-subtle);
+}
+
+.timeline__role {
+  margin-top: 0.3rem;
+  font-size: var(--text-base);
+}
+
+.timeline__org {
+  font-size: var(--text-sm);
+  color: var(--fg-soft);
+}
+
+.timeline__place {
+  color: var(--fg-subtle);
+}
+
+.timeline__desc {
+  margin-top: 0.5rem;
+  max-width: 34rem;
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+}
+
+.timeline__lines {
+  display: grid;
+  gap: 0.2rem;
+}
+
+/* ---------- Grouped earlier roles: a light list with a dash per job ---------- */
+
+.roles {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 0.9rem;
+  max-width: 34rem;
+}
+
+.roles__item {
+  position: relative;
+  padding-left: 1.1rem;
+}
+
+.roles__item::before {
+  content: "–";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--fg-subtle);
+  line-height: 1.65;
+}
+
+.roles__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.15rem 1rem;
+}
+
+.roles__title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.roles__period {
+  color: var(--fg-subtle);
+}
+
+.roles__org {
+  font-size: var(--text-sm);
+  color: var(--fg-soft);
+}
+
+.roles__note {
+  margin-top: 0.2rem;
+  font-size: var(--text-xs);
+  color: var(--fg-muted);
+}
+
+/* ---------- Certificates and languages ---------- */
+
+.credentials {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 3.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 900px) {
+  .credentials {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4rem;
+  }
+}
+
+/* One row per certificate: name (and link arrow) left, issuer right. */
+.certs {
+  font-size: var(--text-sm);
+}
+
+.certs__item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.1rem 1.5rem;
+  padding-block: 0.45rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.certs__name {
+  min-width: 0;
+  color: var(--fg);
+}
+
+.certs__link {
+  transition: color 0.15s ease;
+}
+
+.certs__nowrap {
+  white-space: nowrap;
+}
+
+/* Inline, so the arrow stays next to the last word when a long name wraps. */
+.certs__icon {
+  display: inline-block;
+  width: 0.75em;
+  height: 0.75em;
+  margin-left: 0.35rem;
+  vertical-align: -0.05em;
+  color: var(--fg-subtle);
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.certs__link:hover {
+  color: var(--accent);
+}
+
+.certs__link:hover .certs__icon {
+  color: var(--accent);
+  transform: translate(1px, -1px);
+}
+
+.certs__issuer {
+  flex-shrink: 0;
+  color: var(--fg-subtle);
+  text-align: right;
+}
+
+/* On narrow screens the issuer moves below the name. */
+@media (max-width: 599px) {
+  .certs__item {
+    flex-direction: column;
+  }
+
+  .certs__issuer {
+    text-align: left;
+  }
+}
+
+.credentials__languages {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: 0.75rem 1.5rem;
+  font-size: var(--text-sm);
+}
+
+.credentials__languages > div {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.credentials__languages dd {
+  color: var(--fg-soft);
+}

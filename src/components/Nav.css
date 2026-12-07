@@ -1,0 +1,129 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgb(11 15 20 / 0.88);
+  border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav-h);
+}
+
+.nav__brand {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.nav__toggle {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--fg-soft);
+}
+
+/* Mobile: menu is a panel below the bar */
+.nav__menu {
+  position: absolute;
+  inset: var(--nav-h) 0 auto;
+  display: none;
+  padding: 0.5rem var(--gutter) 1.5rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav--open .nav__menu {
+  display: block;
+}
+
+.nav__links a {
+  display: block;
+  padding-block: 0.7rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--fg-soft);
+}
+
+.nav__links a[aria-current="true"],
+.nav__links a:hover {
+  color: var(--fg);
+}
+
+.nav__cv {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 1rem;
+  font-size: var(--text-sm);
+}
+
+.nav__cv-label {
+  color: var(--fg-subtle);
+}
+
+.nav__cv a {
+  font-weight: 600;
+  color: var(--fg-soft);
+}
+
+.nav__cv a:hover {
+  color: var(--accent);
+}
+
+@media (min-width: 880px) {
+  .nav__toggle {
+    display: none;
+  }
+
+  .nav__menu,
+  .nav--open .nav__menu {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+
+  .nav__links {
+    display: flex;
+    gap: 1.6rem;
+  }
+
+  .nav__links a {
+    position: relative;
+    padding: 0;
+    border: 0;
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--fg-muted);
+    transition: color 0.15s;
+  }
+
+  /* Active section: thin accent line aligned with the nav's bottom border */
+  .nav__links a[aria-current="true"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc((var(--nav-h) - 1.3em) / -2);
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .nav__cv {
+    gap: 0.6rem;
+    margin: 0;
+    padding-left: 1.6rem;
+    border-left: 1px solid var(--line-strong);
+    font-size: var(--text-xs);
+  }
+}

@@ -1,0 +1,179 @@
+/* ---------- Featured projects ---------- */
+
+.projects__featured {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 900px) {
+  .projects__featured {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.featured {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  transition: border-color 0.2s;
+}
+
+.featured:hover {
+  border-color: var(--accent-line);
+}
+
+@media (min-width: 768px) {
+  .featured {
+    padding: 2rem 2.25rem;
+  }
+}
+
+.featured__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.featured__name {
+  font-size: var(--text-xl);
+  letter-spacing: -0.025em;
+}
+
+.featured__meta {
+  color: var(--fg-subtle);
+}
+
+.featured__summary {
+  margin-top: 1rem;
+  color: var(--fg-soft);
+}
+
+.featured__contribution {
+  margin-top: 0.75rem;
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+}
+
+.featured__foot {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: auto;
+  padding-top: 1.75rem;
+}
+
+.featured__foot .stack {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.featured__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+}
+
+/* ---------- Additional projects: compact rows ---------- */
+
+.projects__more-title {
+  margin: 3.5rem 0 0.5rem;
+  font-size: var(--text-base);
+  color: var(--fg-soft);
+}
+
+.projects__more {
+  border-top: 1px solid var(--line);
+}
+
+.minor {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 0.4rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Very light row highlight; drawn slightly wider than the row so the text keeps its alignment. */
+.minor::before {
+  content: "";
+  position: absolute;
+  inset: 0 -0.75rem;
+  z-index: -1;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.025);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.minor:hover::before {
+  opacity: 1;
+}
+
+@media (min-width: 900px) {
+  .minor {
+    grid-template-columns: 15rem minmax(0, 1fr) 15rem auto;
+    align-items: baseline;
+    gap: 2rem;
+  }
+}
+
+.minor__name {
+  font-size: var(--text-base);
+}
+
+.minor__meta {
+  color: var(--fg-subtle);
+}
+
+.minor__summary {
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+}
+
+.minor__github {
+  justify-self: start;
+  display: inline-flex;
+  padding: 0.35rem;
+  margin: -0.35rem;
+  border-radius: 6px;
+  color: var(--fg-muted);
+  transition: color 0.2s ease;
+}
+
+.minor__github-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  stroke-width: 1.6;
+  transition: transform 0.2s ease;
+}
+
+/* Hovering the row points to the GitHub link; hovering the icon itself goes one step further. */
+.minor:hover .minor__github {
+  color: var(--fg);
+}
+
+.minor:hover .minor__github-icon {
+  transform: scale(1.1);
+}
+
+.minor .minor__github:hover,
+.minor .minor__github:focus-visible {
+  color: var(--accent);
+}
+
+@media (min-width: 900px) {
+  .minor__github {
+    justify-self: end;
+    align-self: center;
+  }
+}
+
+.projects__all {
+  margin-top: 1.5rem;
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+}
