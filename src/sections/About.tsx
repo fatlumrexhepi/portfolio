@@ -5,15 +5,15 @@ import "./About.css";
 export function About() {
   return (
     <Section id="about" title="About">
-      <div className="about">
+      <div className="cols cols--lead">
         <div className="about__text prose">
           {about.map((paragraph) => (
             <p key={paragraph.slice(0, 32)}>{paragraph}</p>
           ))}
         </div>
 
-        <aside className="about__focus" aria-labelledby="focus-title">
-          <h3 className="about__focus-title" id="focus-title">
+        <aside className="card about__focus" aria-labelledby="focus-title">
+          <h3 className="subhead" id="focus-title">
             Technical focus
           </h3>
           <dl>

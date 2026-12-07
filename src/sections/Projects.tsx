@@ -33,12 +33,12 @@ function FeaturedProject({ project }: { project: Project }) {
   const headingId = `project-${project.slug}`;
 
   return (
-    <article className="featured" aria-labelledby={headingId}>
+    <article className="card featured" aria-labelledby={headingId}>
       <header className="featured__head">
         <h3 className="featured__name" id={headingId}>
           {project.name}
         </h3>
-        <p className="featured__meta mono">
+        <p className="meta">
           {project.year}
           {project.status && ` · ${project.status}`}
         </p>
@@ -79,13 +79,13 @@ export function Projects() {
         ))}
       </div>
 
-      <h3 className="projects__more-title">Additional projects</h3>
+      <h3 className="subhead block projects__more-title">Additional projects</h3>
       <ul className="projects__more">
         {otherProjects.map((project) => (
           <li key={project.slug} className="minor">
             <div className="minor__head">
               <h4 className="minor__name">{project.name}</h4>
-              <span className="minor__meta mono">{project.year}</span>
+              <span className="meta">{project.year}</span>
             </div>
             <p className="minor__summary">{project.summary}</p>
             <StackList stack={project.stack} />

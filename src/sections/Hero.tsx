@@ -1,56 +1,15 @@
-import { useEffect, useRef } from "react";
 import { profile } from "../content/profile";
 import { Icon } from "../components/Icon";
+import { NetworkBackground } from "../components/NetworkBackground";
 import { SmartLink } from "../components/SmartLink";
 import "./Hero.css";
 
-/**
- * Feeds the pointer position into CSS variables for the grid highlight in Hero.css.
- * Updates the style directly (no React re-render) and at most once per frame.
- * Skipped on touch devices and with reduced motion.
- */
-function useGridHighlight() {
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const hero = ref.current;
-    if (!hero) return;
-
-    const query = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
-    if (!query.matches) return;
-
-    let frame = 0;
-
-    const onMove = (event: PointerEvent) => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const rect = hero.getBoundingClientRect();
-        hero.style.setProperty("--grid-x", `${event.clientX - rect.left}px`);
-        hero.style.setProperty("--grid-y", `${event.clientY - rect.top}px`);
-      });
-      hero.classList.add("hero--lit");
-    };
-
-    const onLeave = () => hero.classList.remove("hero--lit");
-
-    hero.addEventListener("pointermove", onMove);
-    hero.addEventListener("pointerleave", onLeave);
-    return () => {
-      cancelAnimationFrame(frame);
-      hero.removeEventListener("pointermove", onMove);
-      hero.removeEventListener("pointerleave", onLeave);
-    };
-  }, []);
-
-  return ref;
-}
-
 export function Hero() {
   const { study, links } = profile;
-  const heroRef = useGridHighlight();
 
   return (
-    <section ref={heroRef} className="hero" id="top" aria-labelledby="hero-name">
+    <section className="hero" id="top" aria-labelledby="hero-name">
+      <NetworkBackground />
       <div className="hero__inner container">
         <div className="hero__main">
           <p className="hero__availability">
@@ -89,7 +48,7 @@ export function Hero() {
           </div>
         </div>
 
-        <aside className="hero__study" aria-label="Studies">
+        <aside className="card hero__study" aria-label="Studies">
           <p className="hero__study-uni">{study.university}</p>
           <p className="hero__study-degree">
             {study.degree} <span aria-hidden="true">-</span> {study.semester}

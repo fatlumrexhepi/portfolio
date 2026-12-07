@@ -10,13 +10,13 @@ export function Skills() {
       note="What I have used in projects so far, and what I'm learning now."
       alt
     >
-      <div className="skills">
+      <div className="cols">
         <div className="skills__used">
-          <h3 className="skills__heading">Technical experience</h3>
-          <dl className="skills__table">
+          <h3 className="subhead">Technical experience</h3>
+          <dl className="rows">
             {usedSkills.map((group) => (
-              <div key={group.label} className="skills__row">
-                <dt>{group.label}</dt>
+              <div key={group.label} className="rows__row skills__row">
+                <dt className="rows__label">{group.label}</dt>
                 <dd>
                   <ul className="skills__items">
                     {group.items.map((item) => (
@@ -30,8 +30,8 @@ export function Skills() {
           <p className="skills__note">{complementarySkills}</p>
         </div>
 
-        <div className="skills__learning">
-          <h3 className="skills__heading">Currently learning</h3>
+        <div className="card skills__learning">
+          <h3 className="subhead">Currently learning</h3>
           <div className="skills__areas">
             {learning.map((group) => (
               <div key={group.area} className="skills__area">

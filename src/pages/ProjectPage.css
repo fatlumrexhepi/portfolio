@@ -24,10 +24,10 @@
   gap: 0.6rem;
   margin-top: 2rem;
   padding: 1.25rem 1.5rem;
-  background: var(--bg-alt);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-top: 2px solid var(--accent-line);
-  border-radius: 4px var(--radius) var(--radius) var(--radius);
+  border-radius: var(--radius);
   font-size: var(--text-sm);
 }
 
@@ -95,7 +95,7 @@
   overflow-x: auto;
   background: var(--bg-code);
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-size: var(--text-xs);
   line-height: 1.65;
   tab-size: 4;

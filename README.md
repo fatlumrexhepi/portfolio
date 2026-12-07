@@ -35,6 +35,23 @@ src/
 
 To change text, edit `src/content/`. Components only render that data.
 
+## Design system
+
+Shared values live in `src/styles/tokens.css` (colours, type scale, spacing, radii, motion).
+Reusable classes in `src/styles/layout.css`; sections only add what is specific to them:
+
+| Class | Use |
+| --- | --- |
+| `.section`, `.section-head` | Every section and its title / intro note |
+| `.cols`, `.cols--lead` | Two-column layout from 900px (1:1, or wider first column for prose) |
+| `.block` | A second block inside a section, after a divider |
+| `.subhead` | Small heading above a group |
+| `.card` | Raised panel (focus, learning, project cards, study facts) |
+| `.rows`, `.rows__row`, `.rows__label` | Label / value lists with thin dividers |
+| `.meta` | Dates, years, metadata (mono, muted) |
+| `.stack` | Technologies separated by dots |
+| `.text-link`, `.arrow-link`, `.btn` | Links and buttons |
+
 ## Content rules
 
 - Only describe what exists in each project's code. No invented features or numbers.

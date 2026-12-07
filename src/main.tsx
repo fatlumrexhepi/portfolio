@@ -1,11 +1,12 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { findProject } from "./content/projects";
-import { HomePage } from "./pages/HomePage";
-import { ProjectPage } from "./pages/ProjectPage";
+// Global styles first, so component styles can refine the shared classes.
 import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/layout.css";
+import { findProject } from "./content/projects";
+import { HomePage } from "./pages/HomePage";
+import { ProjectPage } from "./pages/ProjectPage";
 
 /**
  * Each HTML entry (index.html, projects/*.html) mounts the same bundle and declares

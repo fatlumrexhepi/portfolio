@@ -2,7 +2,7 @@
 
 .projects__featured {
   display: grid;
-  gap: 1.25rem;
+  gap: 1.5rem;
 }
 
 @media (min-width: 900px) {
@@ -11,23 +11,15 @@
   }
 }
 
+/* Project cards use the shared .card; only the hover border is specific. */
 .featured {
   display: flex;
   flex-direction: column;
-  padding: 1.75rem;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  transition: border-color 0.2s;
+  transition: border-color var(--dur) var(--ease);
 }
 
 .featured:hover {
   border-color: var(--accent-line);
-}
-
-@media (min-width: 768px) {
-  .featured {
-    padding: 2rem 2.25rem;
-  }
 }
 
 .featured__head {
@@ -41,10 +33,6 @@
 .featured__name {
   font-size: var(--text-xl);
   letter-spacing: -0.025em;
-}
-
-.featured__meta {
-  color: var(--fg-subtle);
 }
 
 .featured__summary {
@@ -78,10 +66,10 @@
 
 /* ---------- Additional projects: compact rows ---------- */
 
+/* Uses .subhead and .block; the row list below carries its own top border. */
 .projects__more-title {
-  margin: 3.5rem 0 0.5rem;
-  font-size: var(--text-base);
-  color: var(--fg-soft);
+  padding-top: 0;
+  border-top: 0;
 }
 
 .projects__more {
@@ -103,10 +91,10 @@
   position: absolute;
   inset: 0 -0.75rem;
   z-index: -1;
-  border-radius: 6px;
-  background: rgb(255 255 255 / 0.025);
+  border-radius: var(--radius-sm);
+  background: var(--hover);
   opacity: 0;
-  transition: opacity 0.2s ease;
+  transition: opacity var(--dur) var(--ease);
 }
 
 .minor:hover::before {
@@ -125,10 +113,6 @@
   font-size: var(--text-base);
 }
 
-.minor__meta {
-  color: var(--fg-subtle);
-}
-
 .minor__summary {
   font-size: var(--text-sm);
   color: var(--fg-muted);
@@ -139,16 +123,16 @@
   display: inline-flex;
   padding: 0.35rem;
   margin: -0.35rem;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   color: var(--fg-muted);
-  transition: color 0.2s ease;
+  transition: color var(--dur) var(--ease);
 }
 
 .minor__github-icon {
   width: 1.25rem;
   height: 1.25rem;
   stroke-width: 1.6;
-  transition: transform 0.2s ease;
+  transition: transform var(--dur) var(--ease);
 }
 
 /* Hovering the row points to the GitHub link; hovering the icon itself goes one step further. */

@@ -1,22 +1,3 @@
-.experience {
-  display: grid;
-  gap: 3rem;
-}
-
-@media (min-width: 900px) {
-  .experience {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4rem;
-  }
-}
-
-.timeline__title,
-.credentials__title {
-  margin-bottom: 1.25rem;
-  font-size: var(--text-base);
-  color: var(--fg);
-}
-
 /* Vertical line with a marker per entry */
 .timeline__list {
   border-left: 1px solid var(--line-strong);
@@ -46,10 +27,6 @@
 .timeline__item:first-child::before {
   border-color: var(--accent);
   background: var(--accent);
-}
-
-.timeline__period {
-  color: var(--fg-subtle);
 }
 
 .timeline__role {
@@ -115,10 +92,6 @@
   color: var(--fg);
 }
 
-.roles__period {
-  color: var(--fg-subtle);
-}
-
 .roles__org {
   font-size: var(--text-sm);
   color: var(--fg-soft);
@@ -130,35 +103,14 @@
   color: var(--fg-muted);
 }
 
-/* ---------- Certificates and languages ---------- */
-
-.credentials {
-  display: grid;
-  gap: 2.5rem;
-  margin-top: 3.5rem;
-  padding-top: 2.5rem;
-  border-top: 1px solid var(--line);
-}
-
-@media (min-width: 900px) {
-  .credentials {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4rem;
-  }
-}
+/* ---------- Certificates and languages (a .block with two .cols) ---------- */
 
 /* One row per certificate: name (and link arrow) left, issuer right. */
-.certs {
-  font-size: var(--text-sm);
-}
-
 .certs__item {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 0.1rem 1.5rem;
-  padding-block: 0.45rem;
-  border-bottom: 1px solid var(--line);
 }
 
 .certs__name {
@@ -167,7 +119,7 @@
 }
 
 .certs__link {
-  transition: color 0.15s ease;
+  transition: color var(--dur) var(--ease);
 }
 
 .certs__nowrap {
@@ -182,7 +134,7 @@
   margin-left: 0.35rem;
   vertical-align: -0.05em;
   color: var(--fg-subtle);
-  transition: color 0.15s ease, transform 0.15s ease;
+  transition: color var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
 
 .certs__link:hover {
@@ -211,20 +163,14 @@
   }
 }
 
-.credentials__languages {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
-  gap: 0.75rem 1.5rem;
-  font-size: var(--text-sm);
-}
-
-.credentials__languages > div {
+/* Languages: the same rows as the certificates, level on the right */
+.languages__row {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
-  padding-bottom: 0.45rem;
-  border-bottom: 1px solid var(--line);
+  gap: 1.5rem;
 }
 
-.credentials__languages dd {
+.languages dd {
   color: var(--fg-soft);
 }

@@ -24,11 +24,11 @@ function NameWithArrow({ name }: { name: string }) {
 function Timeline({ title, entries }: { title: string; entries: TimelineEntry[] }) {
   return (
     <div className="timeline">
-      <h3 className="timeline__title">{title}</h3>
+      <h3 className="subhead">{title}</h3>
       <ol className="timeline__list">
         {entries.map((entry) => (
           <li key={entry.title + entry.period} className="timeline__item">
-            <p className="timeline__period mono">{entry.period}</p>
+            <p className="meta">{entry.period}</p>
             <h4 className="timeline__role">{entry.title}</h4>
             <p className="timeline__org">
               {entry.organisation}
@@ -48,7 +48,7 @@ function Timeline({ title, entries }: { title: string; entries: TimelineEntry[] 
                   <li key={role.title + role.organisation} className="roles__item">
                     <div className="roles__head">
                       <span className="roles__title">{role.title}</span>
-                      <span className="roles__period mono">{role.period}</span>
+                      <span className="meta">{role.period}</span>
                     </div>
                     <p className="roles__org">
                       {role.organisation}
@@ -69,17 +69,17 @@ function Timeline({ title, entries }: { title: string; entries: TimelineEntry[] 
 export function Experience() {
   return (
     <Section id="experience" title="Education & experience" alt>
-      <div className="experience">
+      <div className="cols">
         <Timeline title="Education" entries={education} />
         <Timeline title="Work" entries={work} />
       </div>
 
-      <div className="credentials">
+      <div className="cols block">
         <div>
-          <h3 className="credentials__title">Certificates</h3>
-          <ul className="certs">
+          <h3 className="subhead">Certificates</h3>
+          <ul className="rows certs">
             {certificates.map((cert) => (
-              <li key={cert.name} className="certs__item">
+              <li key={cert.name} className="rows__row certs__item">
                 {cert.href ? (
                   <a className="certs__name certs__link" href={cert.href} target="_blank" rel="noopener noreferrer">
                     <NameWithArrow name={cert.name} />
@@ -95,10 +95,10 @@ export function Experience() {
         </div>
 
         <div>
-          <h3 className="credentials__title">Languages</h3>
-          <dl className="credentials__languages">
+          <h3 className="subhead">Languages</h3>
+          <dl className="rows languages">
             {languages.map((lang) => (
-              <div key={lang.name}>
+              <div key={lang.name} className="rows__row languages__row">
                 <dt>{lang.name}</dt>
                 <dd className="mono">{lang.level}</dd>
               </div>

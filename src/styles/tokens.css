@@ -45,12 +45,38 @@
   --gutter: 1.25rem;
   --section-pad: 4rem;
   --nav-h: 60px;
-  --radius: 10px;
+
+  /* Spacing scale shared by all sections */
+  --space-head: 3rem; /* section heading to content */
+  --space-block: 3.5rem; /* between larger blocks inside a section */
+  --space-sub: 1.25rem; /* subheading to its content */
+  --col-gap: 3rem; /* two-column layouts (stacked on mobile) */
+  --row-pad: 0.75rem; /* vertical padding of list rows */
+  --card-pad: 1.5rem;
+
+  /* Shapes */
+  --radius: 10px; /* cards and panels */
+  --radius-sm: 6px; /* buttons, code blocks, hover highlights */
+
+  /* Surfaces for cards and hover states */
+  --surface: var(--bg-raised);
+  --hover: rgb(255 255 255 / 0.025);
+
+  /* Motion */
+  --dur: 0.18s;
+  --ease: ease;
 }
 
 @media (min-width: 768px) {
   :root {
     --gutter: 2rem;
     --section-pad: 5.5rem;
+    --card-pad: 1.75rem 2rem;
+  }
+}
+
+@media (min-width: 900px) {
+  :root {
+    --col-gap: 4rem;
   }
 }
